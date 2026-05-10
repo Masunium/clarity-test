@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Clarity Test Shop - Онлайн магазин</title>
+
+  <link rel="stylesheet" href="style.css">
+
+  <!-- Microsoft Clarity -->
+  <script type="text/javascript">
+    (function (c, l, a, r, i, t, y) {
+      c[a] = c[a] || function () { (c[a].q = c[a].q || []).push(arguments) };
+      t = l.createElement(r); t.async = 1; t.src = "https://www.clarity.ms/tag/" + i;
+      y = l.getElementsByTagName(r)[0]; y.parentNode.insertBefore(t, y);
+    })(window, document, "clarity", "script", "wp0ewicyge");
+  </script>
+</head>
+
+<body>
+
+  <header>
+    <div class="header-left">
+      <h1>🛍️ Clarity Test Shop</h1>
+    </div>
+
+    <nav>
+      <a href="#about">О нас</a>
+      <a href="#catalog">Каталог</a>
+      <a href="#stats">Статистика</a>
+      <a href="#feedback">Обратная связь</a>
+    </nav>
+
+    <div class="header-right">
+      <button id="themeBtn">🌙 Тема</button>
+      <button id="cartBtn" class="cart-button">🛒 Корзина <span id="cartCount">0</span></button>
+    </div>
+  </header>
+
+  <!-- Боковая панель корзины -->
+  <div id="cartSidebar" class="cart-sidebar">
+    <div class="cart-header">
+      <h2>Корзина</h2>
+      <button id="closeCart" class="close-btn">&times;</button>
+    </div>
+    <div id="cartItems" class="cart-items"></div>
+    <div class="cart-footer">
+      <p>Итого: <strong id="cartTotal">0 ₽</strong></p>
+      <button id="checkoutBtn" class="checkout-btn">Оформить заказ</button>
+    </div>
+  </div>
+
+  <!-- Оверлей для корзины -->
+  <div id="cartOverlay" class="cart-overlay"></div>
+
+  <section class="hero">
+    <h2>Добро пожаловать в Clarity Test Shop!</h2>
+    <p>Лучший онлайн магазин для тестирования аналитики Microsoft Clarity</p>
+    <p class="hero-stats">✨ Более 10000+ довольных покупателей | 🚚 Быстрая доставка | 💯 Гарантия качества</p>
+    <button id="promoBtn" class="promo-button">🎁 Получить скидку 10%</button>
+  </section>
+
+  <!-- Раздел о магазине -->
+  <section id="about" class="about-section">
+    <h2>О нашем магазине</h2>
+    <div class="about-content">
+      <div class="about-card">
+        <h3>📦 Доставка</h3>
+        <p>Доставляем товары по всей России за 1-3 дня</p>
+      </div>
+      <div class="about-card">
+        <h3>🔄 Возврат</h3>
+        <p>30-дневная гарантия на возврат без вопросов</p>
+      </div>
+      <div class="about-card">
+        <h3>💳 Оплата</h3>
+        <p>Все способы оплаты: карты, электронные кошельки, рассрочка</p>
+      </div>
+      <div class="about-card">
+        <h3>📞 Поддержка</h3>
+        <p>Круглосуточная служба поддержки клиентов</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Раздел статистики -->
+  <section id="stats" class="stats-section">
+    <h2>Статистика магазина</h2>
+    <div class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-number" id="ordersCount">15847</div>
+        <p>Завершено заказов</p>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number">98.5%</div>
+        <p>Рейтинг магазина</p>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number">12543</div>
+        <p>Активных клиентов</p>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number">2847</div>
+        <p>Положительных отзывов</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="catalog">
+
+    <h2>Каталог товаров</h2>
+
+    <div class="search-section">
+      <input type="text" id="searchInput" placeholder="🔍 Поиск товара...">
+      <select id="sortInput">
+        <option value="default">Сортировка</option>
+        <option value="price-low">Цена: от низкой к высокой</option>
+        <option value="price-high">Цена: от высокой к низкой</option>
+        <option value="rating">По рейтингу</option>
+        <option value="popular">Популярные</option>
+      </select>
+    </div>
+
+    <div class="filters">
+      <button class="filter-btn active" data-category="all">Все товары</button>
+      <button class="filter-btn" data-category="tech">💻 Техника</button>
+      <button class="filter-btn" data-category="books">📚 Книги</button>
+      <button class="filter-btn" data-category="clothes">👕 Одежда</button>
+      <button class="filter-btn" data-category="home">🏠 Для дома</button>
+      <button class="filter-btn" data-category="sports">⚽ Спорт</button>
+    </div>
+
+    <div class="products" id="productsContainer">
+      <!-- Товары будут добавлены JS -->
+    </div>
+
+  </section>
+
+  <section id="feedback">
+
+    <h2>Форма обратной связи</h2>
+
+    <form id="feedbackForm">
+
+      <input type="text" id="name" placeholder="Ваше имя" required>
+
+      <input type="email" id="email" placeholder="Email" required>
+
+      <select id="subject">
+        <option value="">Выберите тему</option>
+        <option value="complaint">Жалоба</option>
+        <option value="suggestion">Предложение</option>
+        <option value="question">Вопрос</option>
+        <option value="other">Другое</option>
+      </select>
+
+      <textarea id="message" placeholder="Ваше сообщение" required></textarea>
+
+      <button type="submit" class="submit-btn">📨 Отправить</button>
+
+    </form>
+
+    <p id="formMessage"></p>
+
+  </section>
+
+  <div id="modal" class="modal hidden">
+    <div class="modal-content">
+      <button id="closeModal" class="modal-close">&times;</button>
+      <h2>🎁 Получите скидку 10%!</h2>
+      <p>Используйте промокод при оформлении заказа:</p>
+      <div class="promo-code">TEST10</div>
+      <p class="promo-note">Действителен на все товары, минимальная сумма 500 ₽</p>
+    </div>
+  </div>
+
+  <div id="checkoutModal" class="modal hidden">
+    <div class="modal-content checkout-modal">
+      <button id="closeCheckout" class="modal-close">&times;</button>
+      <h2>✅ Заказ успешно оформлен!</h2>
+      <p>Номер вашего заказа: <strong id="orderNumber"></strong></p>
+      <p>Сумма заказа: <strong id="orderAmount"></strong></p>
+      <p>Доставка будет осуществлена в течение 2-3 рабочих дней</p>
+      <button id="continueShoppingBtn" class="submit-btn">Продолжить покупки</button>
+    </div>
+  </div>
+
+  <footer>
+    <div class="footer-content">
+      <div class="footer-section">
+        <h4>Компания</h4>
+        <ul>
+          <li><a href="#">О нас</a></li>
+          <li><a href="#">Карьера</a></li>
+          <li><a href="#">Блог</a></li>
+        </ul>
+      </div>
+      <div class="footer-section">
+        <h4>Покупателям</h4>
+        <ul>
+          <li><a href="#">Доставка</a></li>
+          <li><a href="#">Возврат</a></li>
+          <li><a href="#">FAQ</a></li>
+        </ul>
+      </div>
+      <div class="footer-section">
+        <h4>Контакты</h4>
+        <ul>
+          <li>📞 +7 (800) 555-35-35</li>
+          <li>📧 support@clarity-shop.ru</li>
+          <li>⏰ Пн-Пт: 9:00-18:00</li>
+        </ul>
+      </div>
+      <div class="footer-section">
+        <h4>Соцсети</h4>
+        <div class="social-links">
+          <a href="#">VK</a>
+          <a href="#">Telegram</a>
+          <a href="#">Instagram</a>
+        </div>
+      </div>
+    </div>
+    <p class="footer-bottom">© 2026 Clarity Test Shop. Все права защищены. Сайт для тестирования Microsoft Clarity</p>
+  </footer>
+
+  <script src="script.js"></script>
+
+</body>
+
+</html>
